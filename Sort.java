@@ -65,20 +65,35 @@ public class Sort {
 	private static <T extends Comparable<T>> void quicksort(IndexedUnsortedList<T> list) {
 		// TODO: Implement recursive quicksort algorithm
 		// recursive base case - do i have to sort anything?
+		if (list.size() > 1) {
+			// choose random pivot point (from 0 to size - 1)
+			T pivotPoint = list.remove((int) Math.floor(Math.random() * list.size()));
 
+			// split by pivot point (deconstruction)
+			IndexedUnsortedList<T> left = newList();
+			IndexedUnsortedList<T> right = newList();
+			while (list.size() > 0) {
+				T removedElement = list.removeFirst();
+				if (removedElement.compareTo(pivotPoint) < 0) {
+					left.add(removedElement);
+				} else {
+					right.add(removedElement);
+				}
+			}
 
-		// choose random pivot point
-		int pivotPoint = (int) Math.floor(Math.random() * list.size());
+			// recursively call self to further split lists
+			Sort.quicksort(left);
+			Sort.quicksort(right);
 
-		// split by pivot point (deconstruction)
-		IndexedUnsortedList<T> left = newList();
-		IndexedUnsortedList<T> right = newList();
-
-		// recursively call self to further split lists
-
-
-		// bring back everything
-		
+			// bring back everything
+			for (int i = 0; i < left.size(); i++) {
+				list.add(left.get(i));
+			}
+			list.add(pivotPoint);
+			for (int i = 0; i < right.size(); i++) {
+				list.add(right.get(i));
+			}
+		}
 	}
 		
 	/**

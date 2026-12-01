@@ -63,7 +63,6 @@ public class Sort {
 	 *            The list to be sorted, implements IndexedUnsortedList interface 
 	 */
 	private static <T extends Comparable<T>> void quicksort(IndexedUnsortedList<T> list) {
-		// TODO: Implement recursive quicksort algorithm
 		// recursive base case - do i have to sort anything?
 		if (list.size() > 1) {
 			// choose random pivot point (from 0 to size - 1)
@@ -86,15 +85,15 @@ public class Sort {
 			Sort.quicksort(right);
 
 			// bring back everything
-			for (int i = 0; i < left.size(); i++) {
-				list.add(left.get(i));
+			while (left.size() > 0) {
+				list.add(left.removeFirst());
 			}
 			list.add(pivotPoint);
-			for (int i = 0; i < right.size(); i++) {
-				list.add(right.get(i));
+			while (right.size() > 0) {
+				list.add(right.removeFirst());
 			}
 		}
-	}
+	} // end quicksort(list)
 		
 	/**
 	 * Quicksort algorithm to sort objects in a list 
@@ -111,5 +110,35 @@ public class Sort {
 	 */
 	private static <T> void quicksort(IndexedUnsortedList<T> list, Comparator<T> c)	{
 		// TODO: Implement recursive quicksort algorithm using Comparator
-	}	
+		// recursive base case - do i have to sort anything?
+		if (list.size() > 1) {
+			// choose random pivot point (from 0 to size - 1)
+			T pivotPoint = list.remove((int) Math.floor(Math.random() * list.size()));
+
+			// split by pivot point (deconstruction)
+			IndexedUnsortedList<T> left = newList();
+			IndexedUnsortedList<T> right = newList();
+			while (list.size() > 0) {
+				T removedElement = list.removeFirst();
+				if (c.compare(removedElement, pivotPoint) < 0) {
+					left.add(removedElement);
+				} else {
+					right.add(removedElement);
+				}
+			}
+
+			// recursively call self to further split lists
+			Sort.quicksort(left, c);
+			Sort.quicksort(right, c);
+
+			// bring back everything
+			while (left.size() > 0) {
+				list.add(left.removeFirst());
+			}
+			list.add(pivotPoint);
+			while (right.size() > 0) {
+				list.add(right.removeFirst());
+			}
+		}
+	} // end quicksort(list, comparator)
 }

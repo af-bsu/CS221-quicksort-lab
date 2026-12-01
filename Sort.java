@@ -10,13 +10,12 @@ import java.util.Comparator;
 public class Sort {	
 	/**
 	 * Returns a new list that implements the IndexedUnsortedList interface. 
-	 * As configured, uses WrappedDLL. Must be changed if using 
-	 * your own IUDoubleLinkedList class. 
+	 * As configured, uses IUDoubleLinkedList.
 	 * 
 	 * @return a new list that implements the IndexedUnsortedList interface
 	 */
 	private static <T> IndexedUnsortedList<T> newList() {
-		return new WrappedDLL<T>(); //TODO: replace with your IUDoubleLinkedList for extra-credit
+		return new IUDoubleLinkedList<T>(); // WrappedDLL replaced with IUDoubleLinkedList for extra credit
 	}
 	
 	/**
@@ -109,7 +108,6 @@ public class Sort {
 	 *            The Comparator used
 	 */
 	private static <T> void quicksort(IndexedUnsortedList<T> list, Comparator<T> c)	{
-		// TODO: Implement recursive quicksort algorithm using Comparator
 		// recursive base case - do i have to sort anything?
 		if (list.size() > 1) {
 			// choose random pivot point (from 0 to size - 1)
